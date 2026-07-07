@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Jornal da Maria Clara</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+<style>
+
+
+:root{
+--rosa:#d63384;
+--rosa-claro:#fff5fa;
+--rosa-suave:#f8d7e8;
+--preto:#111111;
+--cinza:#f4f4f4;
+--branco:#ffffff;
+--borda:#e5e5e5;
+--sombra:0 10px 30px rgba(0,0,0,.08);
+}
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+
+html{
+scroll-behavior:smooth;
+}
+
+
+body{
+font-family:'Montserrat',sans-serif;
+background:var(--cinza);
+color:#222;
+line-height:1.8;
+overflow-x:hidden;
+}
+
+
+header{
+background:#111;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:5px solid var(--rosa);
+padding:20px;
+}
+
+
+.header-container{
+max-width:1400px;
+margin:auto;
+}
+
+
+.logo{
+font-family:'Cormorant Garamond',serif;
+font-size:3rem;
+font-weight:700;
+letter-spacing:3px;
+text-transform:uppercase;
+}
+
+
+.subtitulo{
+color:#f6c8de;
+margin-top:5px;
+font-size:.9rem;
+}
+
+
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
+}
+
+
+nav a{
+color:white;
+text-decoration:none;
+padding:10px 16px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:50px;
+transition:.3s;
+font-size:.9rem;
+}
+
+
+nav a:hover{
+background:var(--rosa);
+}
+
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url("capa.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+color:white;
+}
+
+
+.hero-content{
+max-width:900px;
+}
+
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:6rem;
+line-height:1;
+margin-bottom:20px;
+text-shadow:3px 3px 20px rgba(0,0,0,.4);
+}
+
+
+.hero p{
+font-size:1.2rem;
+max-width:700px;
+margin:auto;
+}
+
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 35px;
+background:var(--rosa);
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-weight:600;
+transition:.3s;
+}
+
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+
+.container{
+width:92%;
+max-width:1400px;
+margin:auto;
+}
+
+
+.section{
+background:white;
+margin:40px 0;
+padding:60px;
+border-radius:20px;
+box-shadow:var(--sombra);
+scroll-margin-top:120px;
+}
+
+
+.section-title{
+font-family:'Cormorant Garamond',serif;
+font-size:3rem;
+border-left:6px solid var(--rosa);
+padding-left:20px;
+margin-bottom:30px;
+}
+
+
+.article{
+columns:2;
+column-gap:50px;
+text-align:justify;
+}
+
+
+.article p{
+margin-bottom:20px;
+}
+
+
+.quote{
+margin-top:30px;
+padding:25px;
+background:var(--rosa-claro);
+border-left:5px solid var(--rosa);
+font-family:'Cormorant Garamond',serif;
+font-size:1.8rem;
+font-style:italic;
+}
+
+
+.photo-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+
+.photo{
+height:260px;
+overflow:hidden;
+border-radius:15px;
+border:2px solid var(--rosa-suave);
+background:#fafafa;
+}
+
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+
+.family-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+
+.family-card{
+background:white;
+padding:25px;
+border-radius:15px;
+border-top:5px solid var(--rosa);
+box-shadow:var(--sombra);
+transition:.3s;
+}
+
+
+.family-card:hover{
+transform:translateY(-6px);
+}
+
+
+.family-card h3{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+margin-bottom:15px;
+}
+
+
+.timeline{
+display:grid;
+gap:20px;
+}
+
+
+.timeline-item{
+padding:25px;
+background:#fafafa;
+border-left:5px solid var(--rosa);
+border-radius:10px;
+transition:.3s;
+}
+
+
+.timeline-item:hover{
+background:var(--rosa-claro);
+}
+
+
+.timeline-item strong{
+color:var(--rosa);
+}
+
+
+.divider{
+height:2px;
+background:linear-gradient(to right,var(--rosa),transparent);
+margin:40px 0;
+}
+
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:60px 20px;
+border-top:5px solid var(--rosa);
+}
+
+
+@media(max-width:768px){
+
+
+.hero h1{
+font-size:3.5rem;
+}
+
+
+.article{
+columns:1;
+}
+
+
+.section{
+padding:35px;
+}
+
+
+.logo{
+font-size:2rem;
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<header>
+
+
+<div class="header-container">
+
+
+<div class="logo">
+Jornal da Maria Clara
+</div>
+
+
+<p class="subtitulo">
+Edição Especial • Minha história, minha família, meus sonhos e minhas memórias
+</p>
+
+
+<nav>
+<a href="#quemsou">Quem Sou</a>
+<a href="#familia">Família</a>
+<a href="#amigos">Amigos</a>
+<a href="#turma">Turma</a>
+<a href="#gostos">Gostos</a>
+<a href="#sonhos">Sonhos</a>
+<a href="#medos">Medos</a>
+</nav>
+
+
+</div>
+
+
+</header>
+
+
+<section class="hero">
+
+
+<div class="hero-content">
+
+
+<h1>Uma História em Construção</h1>
+
+
+<p>
+Entre memórias, amizades, sonhos e conquistas, esta edição especial apresenta as pessoas e os momentos mais importantes da minha vida.
+</p>
+
+
+<a href="#quemsou" class="btn">
+Começar a Leitura
+</a>
+
+
+</div>
+
+
+</section>
+
+
+<div class="container">
+
+
+<section class="section" id="quemsou">
+
+
+<h2 class="section-title">
+Quem Sou Eu?
+</h2>
+
+
+<div class="photo-grid">
+
+
+<div class="photo">
+<img src="euu.PNG" alt="Maria Clara">
+</div>
+
+
+</div>
+
+
+<div class="article">
+
+
+<p>
+Meu nome é Maria Clara e esse jornal foi criado para apresentar quem eu sou, as pessoas que fazem parte da minha vida e os sonhos que desejo realizar.
+</p>
+
+
+<p>
+Sou uma pessoa que valoriza profundamente a família, os amigos e todos os momentos especiais que vivi ao longo dos anos. Cada experiência contribuiu para a construção da pessoa que sou hoje.
+</p>
+
+
+<p>
+Ao longo da minha trajetória aprendi a importância do respeito, da amizade, do amor e da dedicação. Cada desafio enfrentado trouxe aprendizados que levarei para toda a vida.
+</p>
+
+
+<p>
+Este jornal reúne lembranças, conquistas, sonhos, medos e histórias que representam uma parte importante da minha caminhada.
+</p>
+
+
+</div>
+
+
+<div class="quote">
+"Cada pessoa que passa pela minha vida ajuda a escrever uma parte da minha história."
+</div>
+
+
+</section>
+
+
+<section class="section">
+
+
+<h2 class="section-title">
+Minha Jornada Escolar
+</h2>
+
+
+<p>
+A escola sempre foi muito mais do que um lugar de aprendizado. É um espaço onde faço amizades, enfrento desafios, vivo experiências inesquecíveis e cresço como pessoa.
+</p>
+
+
+<div class="timeline">
+
+
+<div class="timeline-item">
+<strong>Primeiros Anos</strong><br>
+Nos anos iniciais, eu fiz minhas primeiras amizades, vivi muitas descobertas e comecei a construir as memórias que marcaram minha infância. Crescer ao lado de muitos dos mesmos colegas tornou minha experiência ainda mais especial, criando laços e histórias que continuam fazendo parte da minha vida escolar e pessoal até os dias de hoje.
+</div>
+
+
+<div class="timeline-item">
+<strong>Ensino Fundamental</strong><br>
+Durante o Ensino Fundamental, vivi uma fase de muito aprendizado, crescimento e mudanças. Nesse período enfrentei muitos desafios (incluindo a entrada na adolecência durante uma pademia)e participei de momentos marcantes dentro e fora da sala de aula. Ao lado dos meus colegas, construí lembranças, conquistas e histórias que fizeram dessa etapa uma das mais importantes da minha vida escolar. Além dos estudos, aprendi coisas sobre amizade, amor, responsabilidade e convivência.
+</div>
+
+
+<div class="timeline-item">
+<strong>Ensino Médio</strong><br>
+O Ensino Médio tem sido uma das fases mais intensas e marcantes pra mim. Além das responsabilidades maiores e da preparação para o futuro, vivo momentos inesquecíveis ao lado da minha turma. Entre trabalhos, apresentações, viagens, risadas e desafios, construo memórias que vou levar para sempre. Estudar com pessoas que fazem parte da minha vida há tantos anos torna essa etapa ainda mais especial, transformando a escola em muito mais do que um lugar de aprendizado e convivência, mas um lugar de histórias, amizades e crescimento pessoal.
+</div>
+
+
+<div class="timeline-item">
+<strong>Futuro</strong><br>
+Meu maior objetivo é continuar estudando, crescer profissionalmente e construir uma carreira da qual eu me orgulhe. Quero aproveitar as oportunidades que surgirem, aprender cada vez mais e transformar meus sonhos em realidade. Também espero manter por perto as pessoas que fizeram parte da minha trajetória, levando comigo as experiências, os aprendizados e as lembranças que construo ao longo dos anos. O futuro ainda reserva muitas possibilidades, e pretendo enfrentá-las com dedicação, coragem e determinação.
+</div>
+
+
+</div>
+
+
+<div class="photo-grid">
+
+
+<div class="photo"><img src="infancia.PNG"></div>
+<div class="photo"><img src="turmainfancia.PNG"></div>
+<div class="photo"><img src="turmainfancia2.PNG"></div>
+<div class="photo"><img src="formatura.PNG"></div>
+</div>
+
+
+</div>
+
+
+</section>
+
+<section class="section" id="familia">
+
+<h2 class="section-title">
+Minha Família
+</h2>
+
+<p>
+Minha família é uma das partes mais importantes da minha vida. É nela que encontro apoio, carinho, conselhos e muitas das melhores lembranças que carrego comigo.
+</p>
+
+<div class="divider"></div>
+
+<div class="family-grid">
+
+  <div class="family-card">
+
+    <h3>Minha Mãe</h3>
+
+    <p>
+    Minha mãe é uma das maiores responsáveis por quem eu sou hoje. Desde pequena, sempre encontrei nela um porto seguro, alguém que me acolhe e nunca mede esforços para me ver feliz.
+
+    Ela é uma mulher que eu admiro muito. Sua força, dedicação, bondade e cuidado com as pessoas são qualidades que me inspiram todos os dias. Minha mãe tem um coração enorme e está sempre disposta a ajudar quem precisa, demonstrando amor e generosidade em tudo o que faz.
+
+    Nossa relação é construída com muito amor, companheirismo e confiança. Ela é minha melhor amiga, meu lar e quem me conhece como ninguém.
+
+    Quando penso na minha história, vejo que ela está presente em todos os capítulos. Muitas das minhas melhores lembranças têm seu abraço, seu sorriso e seu apoio. Sou muito grata por ter uma mãe tão forte, especial e amorosa, que faz da minha vida muito mais feliz.
+    </p>
+
+    <div class="photo-grid">
+      <div class="photo"><img src="mae1.PNG" alt=""></div>
+      <div class="photo"><img src="mami.PNG" alt=""></div>
+      <div class="photo"><img src="luciene.PNG" alt=""></div>
+      <div class="photo"><img src="lucienee.PNG" alt=""></div>
+      <div class="photo"><img src="mae.PNG" alt=""></div>
+      <div class="photo"><img src="ciene.PNG" alt=""></div>
+    </div>
+
+  </div> <!-- ✅ FECHAMENTO CORRETO DA MÃE -->
+
+  <div class="family-card">
+
+    <h3>Meu Pai</h3>
+
+    <p>
+    Desde pequena, sempre tive um pai presente, participando dos meus momentos e construindo comigo uma relação baseada em confiança, carinho e sinceridade. É ele que transmite segurança e que sempre procura fazer o melhor por quem ama.
+
+    É ele que me apoia, me incentiva e está sempre atento ao que eu sinto, quero e preciso. Mesmo nos momentos mais difíceis, seu abraço e seu colo são lugares de conforto, calma e proteção.
+
+    Além de ser uma pessoa responsável e comprometida, meu pai também é leve, brincalhão e muito verdadeiro. Nossa relação é marcada pela proximidade e pela sinceridade. Às vezes somos muito parecidos.
+
+    Ele me ensinou, através de seus exemplos, valores como humildade, lealdade, respeito e compromisso. Tenho muito orgulho de quem ele é e da maneira como conduz sua vida. Mais do que um pai, ele é companheiro, alguém que me conhece profundamente e que está sempre ao meu lado, me apoiando em cada etapa da minha história.
+    </p>
+
+    <div class="photo-grid">
+      <div class="photo"><img src="papi.PNG" alt=""></div>
+      <div class="photo"><img src="paiii.PNG" alt=""></div>
+      <div class="photo"><img src="pai1.PNG" alt=""></div>
+      <div class="photo"><img src="emersom.PNG" alt=""></div>
+      <div class="photo"><img src="emersomm.PNG" alt=""></div>
+      <div class="photo"><img src="pai2.PNG" alt=""></div>
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<div class="family-grid" style="margin-top:30px;">
+
+
+<div class="family-card">
+
+
+<h3>Meu Irmão</h3>
+
+
+<p>
+Acompanhar o meu irmão crescer tem sido uma experiência única, que me ensina muito sobre amor, cuidado e dedicação. Desde que ele chegou, trouxe uma leveza diferente para a minha vida e passou a fazer parte dos momentos mais simples e importantes do meu dia a dia.
+
+
+
+A nossa relação é marcada por muito carinho e proteção. Eu sempre procuro cuidar dele, estar atenta ao que ele precisa e acompanhá-lo em cada fase da sua vida. Ao mesmo tempo, ele também cuida de mim de um jeito muito especial. Mesmo sendo mais novo, consegue perceber quando eu não estou bem e, com sua forma carinhosa e sincera, me faz sentir acolhida e compreendida.
+
+
+
+Com ele, aprendi a enxergar a beleza das pequenas coisas e a valorizar momentos simples. Sua alegria, espontaneidade e inocência tornam os meus dias mais leves e felizes. Ele me ensina, sem perceber, a olhar para a vida com mais esperança, simplicidade e amor.
+
+
+
+Tenho muito orgulho da pessoa que ele está se tornando e sou muito grata por poder crescer ao lado dele. O amor que sinto é imenso e está presente em cada cuidado, em cada lembrança e em cada momento que compartilhamos juntos.
+</p>
+
+
+<div class="photo-grid">
+
+
+<div class="photo">
+<img src="lipe.PNG" alt="">
+</div>
+
+
+<div class="photo">
+<img src="lipee.PNG" alt="">
+</div>
+
+
+<div class="photo">
+<img src="lipeee.PNG" alt="">
+</div>
+
+
+<div class="photo">
+<img src="lipeeee.PNG" alt="">
+</div>
+
+<div class="photo">
+<img src="luis.PNG" alt="">
+</div>
+
+<div class="photo">
+<img src="luiss.PNG" alt="">
+</div>
+</div>
+
+
+</div>
+
+
+<div class="family-card">
+
+
+<h3>Meus Avós</h3>
+
+
+<p>
+Meus avós fazem parte das camadas mais profundas da minha vida. Não é só sobre presença familiar, mas sobre tudo o que construí com eles ao longo dos momentos simples, das conversas longas e das histórias que, mesmo repetidas, nunca perdem o significado. Com eles, aprendo através do cotidiano: nas conversas sem pressa, nas lembranças que eles contam do passado, nas risadas espontâneas e até nos silêncios confortáveis que dizem muito sem precisar de palavras. São nesses detalhes que encontro ensinamentos sobre paciência, respeito, gratidão e sobre valorizar o que realmente importa. Eles têm uma fé muito presente, que não aparece só em palavras, mas na forma como encaram a vida,  como enfrentam dificuldades e como cuidam da família. Cada um do seu jeito, me mostra uma forma diferente de ver o mundo. O que me ensina a ter esperança e a acreditar que tudo tem um propósito, mesmo quando as coisas parecem difíceis. Além disso, existe um cuidado constante no jeito deles se preocuparem comigo, nas perguntas simples do dia a dia, no jeito de querer saber se estou bem, se estou comendo, se estou feliz. Esse carinho, é uma forma silenciosa de amor que me marca profundamente. Os momentos com eles não são grandes acontecimentos, mas são justamente os pequenos: uma conversa na cozinha, um conselho dado com calma ou uma risada compartilhada, que me tornam uma pessoa melhor e transformam meus piores dias em felicidade e paz. Meus avós são, para mim, uma base de valores e sentimentos. Eles me ensinam, sem esforço, o que é amor verdadeiro, presença e base. 
+
+
+<div class="photo-grid">
+
+
+<div class="photo">
+<img src="vôo.PNG" alt="">
+</div>
+
+
+<div class="photo">
+<img src="vó.PNG" alt="">
+</div>
+
+
+<div class="photo">
+<img src="vovo.PNG" alt="">
+</div>
+
+
+<div class="photo">
+<img src="celeste.PNG" alt="">
+</div>
+
+<div class="photo">
+<img src="graça.PNG" alt="">
+</div>
+
+<div class="photo">
+<img src="raimundo.PNG" alt="">
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<div class="divider"></div>
+
+
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;margin-bottom:20px;">
+Família
+</h3>
+
+<p>
+Minha família é uma das partes mais importantes da minha história. É com ela que aprendo valores, construo memórias e encontro apoio nos momentos bons e difíceis. Cada pessoa, com seu jeito único, contribui para a formação de quem eu sou hoje.
+
+Crescer cercada por uma família grande e unida me ensinou a importância do respeito, da união, da responsabilidade e do carinho. São eles que me incentivam a seguir em frente, acreditam nos meus sonhos e me ajudam a enfrentar os desafios da vida.
+
+Mais do que laços de sangue, minha família representa amor, aprendizado e pertencimento. Carrego comigo os ensinamentos, os exemplos e o cuidado de cada um, que fazem parte da minha trajetória e ajudam a construir a pessoa que me torno a cada dia.
+</p>
+
+<div class="photo-grid">
+
+    <div class="photo"><img src="familia.PNG" alt=""></div>
+    <div class="photo"><img src="fam.PNG" alt=""></div>
+    <div class="photo"><img src="familiaa.PNG" alt=""></div>
+    <div class="photo"><img src="familiaaa.PNG" alt=""></div>
+    <div class="photo"><img src="familiaaaa.PNG" alt=""></div>
+    <div class="photo"><img src="familiapai.PNG" alt=""></div>
+
+    <div class="photo"><img src="familiia.PNG" alt=""></div>
+    <div class="photo"><img src="familiiia.PNG" alt=""></div>
+    <div class="photo"><img src="familiiiia.PNG" alt=""></div>
+    <div class="photo"><img src="filipe.PNG" alt=""></div>
+    <div class="photo"><img src="guanabara.PNG" alt=""></div>
+    <div class="photo"><img src="lais.PNG" alt=""></div>
+
+    <div class="photo"><img src="luciano.PNG" alt=""></div>
+    <div class="photo"><img src="casadevó.PNG" alt=""></div>
+    <div class="photo"><img src="lmp.PNG" alt=""></div>
+    <div class="photo"><img src="lucca.PNG" alt=""></div>
+    <div class="photo"><img src="luan.PNG" alt=""></div>
+    <div class="photo"><img src="lupe.png" alt=""></div>
+
+    <div class="photo"><img src="madureira.PNG" alt=""></div>
+    <div class="photo"><img src="maeepai.PNG" alt=""></div>
+    <div class="photo"><img src="maepai.PNG" alt=""></div>
+    <div class="photo"><img src="mamipapi.PNG" alt=""></div>
+    <div class="photo"><img src="natal.PNG" alt=""></div>
+    <div class="photo"><img src="natal2.PNG" alt=""></div>
+
+    <div class="photo"><img src="natal3.PNG" alt=""></div>
+    <div class="photo"><img src="nathalia.PNG" alt=""></div>
+    <div class="photo"><img src="pais.PNG" alt=""></div>
+    <div class="photo"><img src="paiss.PNG" alt=""></div>
+    <div class="photo"><img src="posse.PNG" alt=""></div>
+    <div class="photo"><img src="pedro.PNG" alt=""></div>
+
+    <div class="photo"><img src="ramos.PNG" alt=""></div>
+    <div class="photo"><img src="papis.PNG" alt=""></div>
+    <div class="photo"><img src="shisley.PNG" alt=""></div>
+    <div class="photo"><img src="conceção.PNG" alt=""></div>
+    <div class="photo"><img src="crisma.PNG" alt=""></div>
+    <div class="photo"><img src="anonovo.PNG" alt=""></div>
+
+    <div class="photo"><img src="luccaa.PNG" alt=""></div>
+    <div class="photo"><img src="cana.PNG" alt=""></div>
+    <div class="photo"><img src="tia.PNG" alt=""></div>
+    <div class="photo"><img src="lu.PNG" alt=""></div>
+    <div class="photo"><img src="luci.PNG" alt=""></div>
+    <div class="photo"><img src="sandra.PNG" alt=""></div>
+
+    <div class="photo"><img src="ernane.PNG" alt=""></div>
+    <div class="photo"><img src="shi.PNG" alt=""></div>
+    <div class="photo"><img src="pai5.PNG" alt=""></div>
+    <div class="photo"><img src="cav.PNG" alt=""></div>
+    <div class="photo"><img src="praiaa.PNG" alt=""></div>
+    <div class="photo"><img src="praia.PNG" alt=""></div>
+
+    <div class="photo"><img src="rock.PNG" alt=""></div>
+    <div class="photo"><img src="familia2.PNG" alt=""></div>
+    <div class="photo"><img src="familia22.PNG" alt=""></div>
+    <div class="photo"><img src="pastel.PNG" alt=""></div>
+    <div class="photo"><img src="luu.PNG" alt=""></div>
+    <div class="photo"><img src="lulu.PNG" alt=""></div>
+</div>
+
+</section>
+
+<section class="section" id="amigos">
+<h2 class="section-title">
+Meus Amigos
+</h2>
+
+
+<div class="article">
+
+
+<p>
+Ao longo dos anos,  construí amizades que se mantiveram, acompanhando mudanças e crescimentos. Enquanto outras surgiram em novos contextos e trouxeram novas formas de enxergar a vida. Cada amizade tem seu próprio significado e importância, mesmo que de maneiras diferentes.
+
+
+
+Com eles, vivo momentos simples e marcantes. São relações que não se baseiam apenas na convivência, até porque nem sempre tenho todos por perto, mas mesmo assim estão presentes na confiança e no cuidado mútuo.
+
+
+
+Aprendo muito com cada amizade. Sobre respeito, sobre ouvir, sobre entender o outro e também sobre mim mesma. 
+
+
+
+Meus amigos fazem parte da minha história de forma muito verdadeira. São parte do meu cotidiano, das minhas fases e da construção de quem eu me torno com o tempo.
+</p>
+
+
+
+
+</div>
+
+
+<div class="photo-grid">
+
+
+<div class="photo"><img src=amigos.PNG></div>
+<div class="photo"><img src=amigoss.PNG></div>
+<div class="photo"><img src=meninaas.PNG></div>
+<div class="photo"><img src="gabi.PNG"></div>
+<div class="photo"><img src="joao.PNG"></div>
+<div class="photo"><img src="helu.PNG"></div>
+<div class="photo"><img src=lujp.PNG></div>
+<div class="photo"><img src=maju.PNG></div>
+<div class="photo"><img src=mel.PNG></div>
+<div class="photo"><img src="luisa.PNG"></div>
+<div class="photo"><img src="natalia.PNG"></div>
+<div class="photo"><img src="melissa.PNG"></div>
+<div class="photo"><img src=regina.PNG></div>
+<div class="photo"><img src=timburé.PNG></div>
+<div class="photo"><img src=vitória.PNG></div>
+<div class="photo"><img src="nnn.PNG"></div>
+<div class="photo"><img src="darlan.PNG"></div>
+<div class="photo"><img src="pedro1.PNG"></div>
+<div class="photo"><img src="joao2.PNG"></div>
+<div class="photo"><img src="olavo.PNG"></div>
+<div class="photo"><img src=vitor.PNG></div>
+<div class="photo"><img src=melp.PNG></div>
+<div class="photo"><img src=maira.PNG></div>
+<div class="photo"><img src="mmm.PNG"></div>
+<div class="photo"><img src="andresa.PNG"></div>
+<div class="photo"><img src="alice.PNG"></div>
+<div class="photo"><img src=meninasss.PNG></div>
+<div class="photo"><img src="meninass.PNG"></div>
+<div class="photo"><img src="meninas.PNG"></div>
+<div class="photo"><img src="manulud.PNG"></div>
+
+
+</div>
+
+
+</section>
+
+
+<section class="section" id="turma">
+
+    <h2 class="section-title">
+        Minha Turma
+    </h2>
+
+    <div class="article">
+
+        <p>
+            Ao longo dos anos, a minha turma se tornou muito mais do que colegas de sala. Crescer ao lado das mesmas pessoas fez com que cada fase da escola tivesse rostos conhecidos, histórias compartilhadas e lembranças que vão muito além do que a gente pensa.
+
+Entre trabalhos, provas, apresentações, conversas e risadas, construímos um laço e uma convivência que marca todos os dias a minha trajetória. Cada pessoa possui seu jeito, suas qualidades e seus desejos, e é justamente essa diferença que torna a nossa turma tão especial.
+
+Passamos juntos pelos aprendizados de infância, mudanças da adolescência e pelos desafios e incertezas do futuro.
+        </p>
+
+        <p>
+            Em muitos momentos, fomos apoio uns para os outros, dividindo alegrias, preocupações, conquistas e dificuldades. Essas experiências criam laços que fazem da escola um lugar muito mais significativo.
+
+Hoje, quando olho pra minha turma, vejo não só colegas, mas pessoas que fazem parte da minha história e que contribuem para quem eu venho me tornando. Independentemente dos caminhos que cada um seguirá, os anos compartilhados juntos, o cuidado, afeto, carinho e as memórias que criamos diariamente permanecerão como uma das partes mais importantes da minha vida.
+        </p>
+
+    </div>
+
+    <div class="photo-grid">
+
+        <div class="photo">
+            <img src="turma.PNG" alt="Foto da turma">
+        </div>
+
+        <div class="photo">
+            <img src="manud.PNG" alt="Foto da turma">
+        </div>
+
+        <div class="photo">
+            <img src="turmaaa.PNG" alt="Foto da turma">
+        </div>
+
+        <div class="photo">
+            <img src="meninos.PNG" alt="Evento escolar">
+        </div>
+
+        <div class="photo">
+            <img src="meninos2.PNG" alt="Passeio escolar">
+        </div>
+
+        <div class="photo">
+            <img src="meninos3.PNG" alt="Memória da turma">
+        </div>
+
+        <div class="photo">
+            <img src="meninos4.PNG" alt="Memória da turma">
+        </div>
+
+        <div class="photo">
+            <img src="meninos5.PNG" alt="Memória da turma">
+        </div>
+
+         <div class="photo">
+            <img src="kayque.PNG" alt="Memória da turma">
+        </div>
+
+         <div class="photo">
+            <img src="d.PNG" alt="Memória da turma">
+        </div>
+
+         <div class="photo">
+            <img src="a.PNG" alt="Memória da turma">
+        </div>
+
+         <div class="photo">
+            <img src="m.PNG" alt="Memória da turma">
+        </div>
+    </div>
+
+</section>
+
+</section>
+
+<section class="section" id="Maria Clara">
+<h2 class="section-title">
+Maria Clara
+</h2>
+
+
+<div class="article">
+
+
+<p>
+
+Desde a minha infância, sempre fui uma menina muito feliz. Cresci cercada por pessoas que amo e por momentos que marcaram quem sou hoje. Sempre gostei de aproveitar a vida, conhecer lugares novos, viajar, passar tempo com minha família e meus amigos e transformar momentos simples em boas lembranças.
+
+Sou uma pessoa curiosa, dedicada e gosto de aprender coisas novas. Quando tenho um objetivo, costumo me esforçar para alcançá-lo, principalmente em tudo aquilo que considero importante para o meu futuro.
+
+Minha personalidade tem muitos lados. Sou muito sensível e costumo sentir as coisas com intensidade, mas também sei ser firme quando preciso. Penso bastante antes de tomar decisões, sou um pouco ansiosa e, às vezes, crio muitos cenários na minha cabeça. Apesar disso, gosto de enxergar o lado bom das situações e procuro aprender com tudo o que acontece.
+
+Valorizo muito as pessoas que fazem parte da minha vida. Gosto de demonstrar carinho, de estar presente e de cultivar amizades verdadeiras. 
+
+Sou muito ligada à minha família, aos meus valores, gostos e à minha fé. Tento crescer um pouco a cada dia, sem deixar de lado a essência que sempre fez parte de quem eu sou.
+
+
+
+</p>
+
+
+
+
+</div>
+
+
+<div class="photo-grid">
+
+
+<div class="photo"><img src=nossasenhora.PNG></div>
+<div class="photo"><img src=gretcheen.PNG></div>
+<div class="photo"><img src=mariaclaraaa.PNG></div>
+<div class="photo"><img src="clara.PNG"></div>
+<div class="photo"><img src="mariaclaraaaa.PNG"></div>
+<div class="photo"><img src=mariaclara.PNG></div>
+<div class="photo"><img src=flor.PNG></div>
+<div class="photo"><img src=claracapa.PNG></div>
+<div class="photo"><img src="15anos.PNG"></div>
+<div class="photo"><img src="parabens.PNG"></div>
+
+</div>
+
+
+</section>
+
+
+<section class="section" id="gostos">
+
+
+<h2 class="section-title">
+O Que Eu Gosto de Fazer
+</h2>
+
+
+<div class="family-grid">
+
+
+<div class="family-card">
+<h3>Passatempos</h3>
+<p>
+Gosto de coisas simples: passar tempo com as pessoas que amo, conversar, ver séries, andar a cavalo, ler livros e passar um tempo no celular. Todas são atividades que fazem parte da minha vida e de quem eu sou.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Música</h3>
+<p>
+Sou muito eclética quando o assunto é música e gosto de ouvir um pouco de tudo, dependendo do momento. Mas, entre todos os estilos, o sertanejo sempre teve um lugar especial na minha vida e é o gênero que mais faz parte de quem eu sou.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Filmes e Séries</h3>
+<p>
+Os filmes que mais gosto são as sagas de "harry potter", “para todos os garotos que já amei”, “after”, “diário de uma paixão”, “como se fosse a primeira vez”, “como eu era antes de você”, “de repente 30”, “a lista da minha vida” e “simplesmente acontece”. e as séries são: “greys anatomy”, “the vampire diares”, “o verão que mudou minha vida”, “outer banks” e “gossip girl".
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Viagens</h3>
+<p>
+Os lugares que mais gosto de visitar são as praias em geral, principalmente no nordeste. Desejo conhecer muitos outros lugares, inclusive fora do país.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Esportes</h3>
+<p>
+O futebol é o esporte que mais faz parte da minha vida. Cresci em uma família apaixonada por esse esporte e acompanho o futebol desde pequena. Sou atleticana, principalmente por causa do meu pai, o que também se tornou uma das formas de conexão com ele e com minha família.
+</p>
+</div>
+
+</section>
+<section class="section" id="sonhos">
+
+<h2 class="section-title">
+Meus Sonhos
+</h2>
+
+
+<p>
+Os sonhos representam os objetivos que desejo alcançar e as metas que me motivam diariamente.
+</p>
+
+
+<div class="family-grid">
+
+
+<div class="family-card">
+<h3>Universidade</h3>
+<p>
+Tenho o sonho de passar em uma universidade federal. A minha primeira opção seria a UFMG, por ser uma universidade muito boa, reconhecida e também por estar em uma cidade que eu gosto muito e que não ficaria tão longe de casa. Mas, no geral, qualquer federal já seria uma grande conquista pra mim, como a UFLA, a UFJF e outras.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Profissão</h3>
+<p>
+Meu sonho principal é fazer Medicina, porque é uma área em que me vejo, fazendo algo que realmente tenha impacto na vida das pessoas.
+
+Ao mesmo tempo, ainda tenho muitas dúvidas e inseguranças, principalmente por conta da dificuldade para passar em Medicina. Isso faz com que eu pense em outros caminhos também e admire diferentes áreas.
+
+Tenho interesse por cursos como Medicina Veterinária, direito e Biomedicina. São áreas bem opostas, mas que me chamam atenção de formas diferentes e fazem parte das possibilidades que eu ainda considero para o futuro.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Conquistas Pessoais</h3>
+<p>
+Tenho buscado ser uma pessoa mais responsável, dedicada e esforçada, principalmente nos estudos e na escola.
+
+Também passei a dar mais valor ao tempo com minha família, tentando ser mais presente, paciente e amorosa com as pessoas que mais importam na minha vida. Nas amizades, procuro ser uma amiga melhor e mais presente.
+
+Outra conquista foi dedicar mais tempo ao que me faz bem, como a academia e as atividades que gosto de fazer. Além disso, tenho fortalecido minha fé, participando mais da igreja e buscando me tornar uma pessoa melhor a cada dia.
+
+Essas mudanças representam algumas das minhas maiores conquistas, porque mostram não apenas quem eu sou hoje, mas também quem desejo continuar me tornando.
+</p>
+</div>
+
+<div class="family-card">
+<h3>Família</h3>
+<p>
+Sonho em conseguir dar orgulho para a minha família e retribuir, de alguma forma, tudo o que fazem por mim. Além disso, sonho em ser mãe e construir minha própria família no futuro, ter estabilidade financeira, conseguir proporcionar coisas boas para mim e para quem eu amo.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Futuro</h3>
+<p>
+Os meus sonhos são uma mistura de futuro profissional, realização pessoal e a vontade de construir uma vida em que eu me reconheça e orgulhe.
+</p>
+</div>
+
+
+</div>
+
+
+<div class="quote">
+"É justo que muito custe o que muito vale."
+</div>
+
+
+</section>
+
+
+<section class="section" id="medos">
+
+
+<h2 class="section-title">
+Meus Medos
+</h2>
+
+
+<div class="article">
+
+
+<p>
+Assim como os sonhos, os medos também fazem parte da vida. Meus medos não são algo constante, mas aparecem em alguns momentos e acabam fazendo parte de como eu vejo o futuro. Eles revelam preocupações, desafios e situações que exigem coragem para serem enfrentadas.
+</p>
+
+
+<p>
+Reconhecer os próprios medos é uma forma de compreender melhor quem somos e como podemos crescer.
+</p>
+
+
+</div>
+
+
+<div class="family-grid">
+
+
+<div class="family-card">
+<h3>Fracassar</h3>
+<p>
+Meu maior medo não é só fracassar, mas não conseguir retribuir tudo o que meus pais e minha família sempre fizeram por mim. Eles me dão apoio, oportunidades, amor e incentivo durante toda a minha vida, e por isso sinto uma grande responsabilidade em fazer valer todo esse esforço.
+
+Também tenho medo de não conseguir alcançar meus objetivos profissionais e pessoais, de querer ser muitas coisas ao mesmo tempo e acabar sentindo que não consegui ser nada da forma que imaginei.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Pessoas Importantes</h3>
+<p>
+Tenho medo da maldade das pessoas e de como isso pode afetar quem eu amo, porque sou muito ligada à minha família e às pessoas da minha vida.
+Quando nos importamos profundamente com alguém, também carregamos a preocupação de querer protegê-lo, mesmo sabendo que nem sempre isso é possível.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Mudanças</h3>
+<p>
+Mudanças sempre me assustaram um pouco. Gosto das pessoas, dos lugares e das rotinas que me fazem sentir segura, e a ideia de que tudo pode mudar de repente às vezes me deixa preocupada.
+
+Ao mesmo tempo em que penso muito no futuro e sonho com muitas coisas, também tenho medo de deixar para trás aquilo que faz parte de quem eu sou e da vida que construí até aqui. O que traz uma insegurança em relação às escolhas que ainda preciso fazer.
+</p>
+</div>
+
+
+<div class="family-card">
+<h3>Escolhas Difíceis</h3>
+<p>
+Tenho medo de querer alcançar muita coisa e, no fim, sentir que não consegui ser nada do que imaginei, ou de não conseguir realizar os sonhos da forma que eu quero. Crescer significa fazer escolhas, e isso também traz medo. Tenho receio de tomar decisões erradas, seguir um caminho e depois me perguntar se deveria ter escolhido outro.
+
+Como tenho muitos sonhos e expectativas para o meu futuro, às vezes surge o medo de não conseguir realizar tudo da maneira que imagino. Porém, também aprendo que a vida nem sempre acontece exatamente como planejamos, e que cada escolha faz parte da construção de quem nos tornamos.
+</p
+</div>
+
+
+</div>
+
+
+</section>
+
+
+<section class="section">
+
+
+<h2 class="section-title">
+Olhando Para o Futuro
+</h2>
+
+
+<div class="article">
+
+
+<p>
+Minha história ainda está sendo escrita. Muitas páginas ainda serão preenchidas com novas experiências, conquistas, desafios e aprendizados.
+</p>
+
+<p>
+Olhar para o futuro é pensar em tudo o que ainda quero construir, mesmo sem ter todas as respostas agora. É entender que cada escolha de hoje ajuda a desenhar quem eu vou ser amanhã.
+
+Me vejo buscando estabilidade, me dedicando aos meus estudos e tentando transformar esforço em resultado. Quero seguir um caminho que me permita crescer profissionalmente, mas sem perder quem eu sou no processo.
+
+Também penso na vida que quero construir fora dos planos acadêmicos: ter independência, viajar, conhecer lugares novos e viver experiências que me façam evoluir. No futuro, sonho em formar minha própria família e retribuir, de alguma forma, tudo o que recebi da minha.
+
+Não é um futuro perfeito ou totalmente definido, mas é um futuro que faz sentido para mim, e que vai sendo construído aos poucos, com paciência, escolhas e coragem.
+</p>
+
+<p>
+Levo comigo tudo aquilo que vivi até aqui: o amor da minha família, o apoio dos meus amigos, os ensinamentos da escola e os sonhos que desejo realizar.
+</p>
+
+
+<p>
+Cada capítulo desta história representa uma parte importante de quem sou e da pessoa que desejo me tornar.
+</p>
+
+
+</div>
+
+
+<div class="quote">
+"A melhor parte da história é saber que ela ainda continua."
+</div>
+
+
+</section>
+
+
+</div>
+
+
+<footer>
+
+
+<h2 style="font-family:'Cormorant Garamond',serif;font-size:3rem;">
+Jornal da Maria Clara
+</h2>
+
+
+<p style="max-width:700px;margin:20px auto;">
+Uma edição especial dedicada às pessoas, memórias, sonhos e experiências que fazem parte da minha vida.
+</p>
+
+
+<p style="opacity:.7;">
+Edição Especial • 2026
+</p>
+
+
+</footer>
+
+
+</body>
+</html>
